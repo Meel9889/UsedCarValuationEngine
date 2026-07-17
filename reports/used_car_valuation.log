@@ -1,0 +1,60 @@
+2026-07-17 20:20:34,091 [INFO] used_car_valuation: STEP 1: Data ingestion
+2026-07-17 20:20:34,093 [INFO] used_car_valuation: Skipping car data.csv (not found in C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\data\raw)
+2026-07-17 20:20:34,094 [INFO] used_car_valuation: Skipping car details v4.csv (not found in C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\data\raw)
+2026-07-17 20:20:34,094 [INFO] used_car_valuation: Skipping Car details v3.csv (not found in C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\data\raw)
+2026-07-17 20:20:34,096 [INFO] used_car_valuation: Skipping CAR DETAILS FROM CAR DEKHO.csv (not found in C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\data\raw)
+2026-07-17 20:24:50,100 [INFO] used_car_valuation: STEP 1: Data ingestion
+2026-07-17 20:24:50,135 [INFO] used_car_valuation: car data.csv: selling_price looks like it's in lakhs (median=3.60) -- converting to rupees.
+2026-07-17 20:24:50,141 [INFO] used_car_valuation: Loaded car data.csv: 301 rows, 11 columns
+2026-07-17 20:24:50,177 [INFO] used_car_valuation: Loaded car details v4.csv: 2059 rows, 21 columns
+2026-07-17 20:24:50,252 [INFO] used_car_valuation: Loaded Car details v3.csv: 8128 rows, 15 columns
+2026-07-17 20:24:50,306 [INFO] used_car_valuation: Loaded CAR DETAILS FROM CAR DEKHO.csv: 4340 rows, 10 columns
+2026-07-17 20:24:50,311 [INFO] used_car_valuation: Combined dataset: 14828 rows, 28 columns from 4 file(s)
+2026-07-17 20:24:50,353 [INFO] used_car_valuation: Schema validation: {'total_rows': 14828, 'total_columns': 28, 'missing_percentage': {'name': 13.89, 'year': 0.0, 'selling_price': 0.0, 'present_price': 97.97, 'km_driven': 13.89, 'fuel': 0.0, 'seller_type': 0.0, 'transmission': 0.0, 'owner': 0.0, 'brand': 13.89, '__source_file__': 0.0, 'make': 86.11, 'model': 86.11, 'kilometer': 86.11, 'location': 86.11, 'color': 86.11, 'engine': 33.33, 'max_power': 33.29, 'max_torque': 86.65, 'drivetrain': 87.03, 'length': 86.55, 'width': 86.55, 'height': 86.55, 'seating_capacity': 86.55, 'fuel_tank_capacity': 86.88, 'mileage': 46.68, 'torque': 46.68, 'seats': 46.68}, 'duplicate_rows': 1967, 'has_target': True}
+2026-07-17 20:24:50,353 [INFO] used_car_valuation: STEP 2: Cleaning + split (feature stats fit AFTER split to avoid leakage)
+2026-07-17 20:24:50,507 [INFO] used_car_valuation: basic_clean: 12860 rows remain
+2026-07-17 20:24:50,528 [INFO] used_car_valuation: Split sizes -> train=9001 val=1286 test=2573
+2026-07-17 20:24:50,528 [INFO] used_car_valuation: STEP 3: Feature engineering (fit on train only)
+2026-07-17 20:24:50,547 [INFO] used_car_valuation: FeatureEngineer.fit_transform: created ['vehicle_age', 'ownership_score', 'brand_reliability_score', 'is_luxury_brand', 'market_demand_score', 'age_km_interaction', 'power_density']
+2026-07-17 20:24:50,565 [INFO] used_car_valuation: STEP 4: Outlier filtering (train rows only)
+2026-07-17 20:24:51,403 [INFO] used_car_valuation: Dropping 270 outlier rows from training set
+2026-07-17 20:24:51,732 [INFO] used_car_valuation: STEP 5: Model training
+2026-07-17 20:25:01,841 [INFO] used_car_valuation: Training LinearRegression ...
+2026-07-17 20:25:02,383 [INFO] used_car_valuation: LinearRegression -> RMSE=866125.47 R2=0.519 (0.1s)
+2026-07-17 20:25:02,383 [INFO] used_car_valuation: Training Ridge ...
+2026-07-17 20:25:09,670 [INFO] used_car_valuation: Ridge -> RMSE=871343.49 R2=0.513 (7.2s)
+2026-07-17 20:25:09,670 [INFO] used_car_valuation: Training Lasso ...
+2026-07-17 20:25:30,277 [INFO] used_car_valuation: Lasso -> RMSE=867992.91 R2=0.517 (20.5s)
+2026-07-17 20:25:30,277 [INFO] used_car_valuation: Training ElasticNet ...
+2026-07-17 20:25:46,650 [INFO] used_car_valuation: ElasticNet -> RMSE=874241.57 R2=0.510 (16.2s)
+2026-07-17 20:25:46,650 [INFO] used_car_valuation: Training DecisionTree ...
+2026-07-17 20:25:48,464 [INFO] used_car_valuation: DecisionTree -> RMSE=751905.54 R2=0.637 (1.7s)
+2026-07-17 20:25:48,464 [INFO] used_car_valuation: Training RandomForest ...
+2026-07-17 20:28:26,980 [INFO] used_car_valuation: RandomForest -> RMSE=559928.94 R2=0.799 (158.4s)
+2026-07-17 20:28:26,981 [INFO] used_car_valuation: Training XGBoost ...
+2026-07-17 20:28:31,573 [INFO] used_car_valuation: XGBoost -> RMSE=683828.03 R2=0.700 (4.5s)
+2026-07-17 20:28:31,573 [INFO] used_car_valuation: Training LightGBM ...
+2026-07-17 20:28:50,730 [INFO] used_car_valuation: LightGBM -> RMSE=667162.11 R2=0.715 (19.0s)
+2026-07-17 20:28:50,730 [INFO] used_car_valuation: Training CatBoost ...
+2026-07-17 20:29:45,056 [INFO] used_car_valuation: CatBoost -> RMSE=607749.04 R2=0.763 (54.2s)
+2026-07-17 20:29:45,065 [INFO] used_car_valuation: Leaderboard:
+           Model        RMSE         MAE    MAPE     R2  Train_Time_s
+    RandomForest 559928.9412 152476.9175 24.6568 0.7989        158.36
+        CatBoost 607749.0419 153001.6481 23.7532 0.7631         54.21
+        LightGBM 667162.1051 165348.3101 25.0893 0.7146         19.04
+         XGBoost 683828.0261 164313.2303 26.4350 0.7001          4.47
+    DecisionTree 751905.5436 218765.1960 41.1189 0.6374          1.69
+LinearRegression 866125.4729 324652.6428 71.1041 0.5189          0.13
+           Lasso 867992.9072 325808.5118 72.1427 0.5169         20.48
+           Ridge 871343.4888 325804.9517 71.4487 0.5131          7.18
+      ElasticNet 874241.5721 326094.2891 71.9423 0.5099         16.25
+2026-07-17 20:29:46,261 [INFO] used_car_valuation: Best model: RandomForest
+2026-07-17 20:29:54,220 [INFO] used_car_valuation: STEP 6: Final held-out test evaluation
+2026-07-17 20:29:54,301 [INFO] used_car_valuation: Test set metrics: {'RMSE': 547013.5838, 'MAE': 149172.8541, 'MAPE': 25.4418, 'R2': 0.8422}
+2026-07-17 20:29:54,981 [INFO] used_car_valuation: Saved pipeline to C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\models\best_pipeline.joblib
+2026-07-17 20:29:54,988 [INFO] used_car_valuation: STEP 7: SHAP explainability
+2026-07-17 20:33:30,878 [INFO] used_car_valuation: SHAP summary saved to C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\reports\figures\shap_summary.png
+2026-07-17 20:33:30,879 [INFO] used_car_valuation: STEP 8: Building retrieval assistant
+2026-07-17 20:33:31,883 [INFO] used_car_valuation: VehicleQAAssistant indexed 10017 records
+2026-07-17 20:33:31,945 [INFO] used_car_valuation: DONE. Best model=RandomForest | Test metrics={'RMSE': 547013.5838, 'MAE': 149172.8541, 'MAPE': 25.4418, 'R2': 0.8422}
+2026-07-17 20:33:31,946 [INFO] used_car_valuation: Pipeline saved to: C:\Users\meeld\Desktop\KODING\Project\ML\claude\UsedCarValuationEngine\models\best_pipeline.joblib

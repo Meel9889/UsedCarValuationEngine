@@ -1,0 +1,45 @@
+{
+  "best_model": "RandomForest",
+  "feature_cols": [
+    "fuel",
+    "seller_type",
+    "transmission",
+    "owner",
+    "brand",
+    "year",
+    "km_driven",
+    "mileage",
+    "engine",
+    "max_power",
+    "seats",
+    "vehicle_age",
+    "ownership_score",
+    "brand_reliability_score",
+    "is_luxury_brand",
+    "market_demand_score",
+    "age_km_interaction",
+    "power_density"
+  ],
+  "categorical_cols": [
+    "fuel",
+    "seller_type",
+    "transmission",
+    "owner",
+    "brand"
+  ],
+  "numerical_cols": [
+    "year",
+    "km_driven",
+    "mileage",
+    "engine",
+    "max_power",
+    "seats",
+    "vehicle_age",
+    "ownership_score",
+    "brand_reliability_score",
+    "is_luxury_brand",
+    "market_demand_score",
+    "age_km_interaction",
+    "power_density"
+  ]
+}

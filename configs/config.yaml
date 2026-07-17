@@ -1,0 +1,98 @@
+project:
+  name: "UsedCarValuationEngine"
+  version: "2.0.0"
+  random_state: 42
+
+# Any of these files that actually exist under data/raw/ will be loaded and
+# combined automatically. Files that don't exist are skipped (no error).
+dataset:
+  raw_files:
+    - "car data.csv"
+    - "car details v4.csv"
+    - "Car details v3.csv"
+    - "CAR DETAILS FROM CAR DEKHO.csv"
+
+features:
+  target: "selling_price"
+  categorical:
+    - "fuel"
+    - "seller_type"
+    - "transmission"
+    - "owner"
+    - "brand"
+  numerical:
+    - "year"
+    - "km_driven"
+    - "mileage"
+    - "engine"
+    - "max_power"
+    - "seats"
+    - "vehicle_age"
+    - "ownership_score"
+    - "brand_reliability_score"
+    - "is_luxury_brand"
+    - "market_demand_score"
+    - "age_km_interaction"
+    - "power_density"
+
+preprocessing:
+  missing_value_strategy: "median"   # mean | median | knn
+  outlier_method: "isolation_forest"  # iqr | zscore | isolation_forest | none
+  outlier_contamination: 0.03
+  test_size: 0.2
+  validation_size: 0.1
+
+models:
+  linear_regression:
+    enabled: true
+  ridge:
+    enabled: true
+    alpha: [0.01, 0.1, 1.0, 10.0, 100.0]
+  lasso:
+    enabled: true
+    alpha: [0.001, 0.01, 0.1, 1.0]
+  elastic_net:
+    enabled: true
+    alpha: [0.001, 0.01, 0.1, 1.0]
+    l1_ratio: [0.1, 0.5, 0.7, 0.9]
+  decision_tree:
+    enabled: true
+    max_depth: [3, 5, 7, 10, 20]
+    min_samples_split: [2, 5, 10]
+  random_forest:
+    enabled: true
+    n_estimators: [100, 200, 300]
+    max_depth: [10, 20, 30]
+    min_samples_split: [2, 5]
+  xgboost:
+    enabled: true
+    n_estimators: [100, 200]
+    max_depth: [3, 5, 7]
+    learning_rate: [0.01, 0.1, 0.3]
+  lightgbm:
+    enabled: true
+    n_estimators: [100, 200]
+    num_leaves: [31, 50, 100]
+    learning_rate: [0.01, 0.1]
+  catboost:
+    enabled: true
+    iterations: [200, 400]
+    depth: [6, 8, 10]
+    learning_rate: [0.01, 0.1]
+
+hyperparameter_tuning:
+  method: "randomized_search"   # randomized_search | grid_search | optuna
+  cv: 3
+  n_iter: 15
+  scoring: "neg_root_mean_squared_error"
+  optuna_trials: 25
+  optuna_timeout_seconds: 600
+
+mlflow:
+  enabled: true
+  experiment_name: "used_car_valuation"
+  # tracking uri is built at runtime as an absolute sqlite path — see src/utils.py
+
+genai_assistant:
+  enabled: true
+  top_k: 3
